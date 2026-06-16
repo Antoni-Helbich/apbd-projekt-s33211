@@ -15,5 +15,17 @@ public class IndividualCustomerConfiguration : IEntityTypeConfiguration<Individu
         builder.Property(i => i.PESEL).IsRequired().HasMaxLength(11);
         builder.HasIndex(i => i.PESEL).IsUnique().HasFilter("IsDeleted = 0");
         builder.Property(i => i.IsDeleted).IsRequired();
+
+        builder.HasData(new IndividualCustomer
+        {
+            Id = 1,
+            Email = "john.doe@example.com",
+            Phone = "+48123456789",
+            Address = "ul. Kwiatowa 12, 00-001 Warszawa",
+            FirstName = "John",
+            LastName = "Doe",
+            PESEL = "12345678901",
+            IsDeleted = false
+        });
     }
 }

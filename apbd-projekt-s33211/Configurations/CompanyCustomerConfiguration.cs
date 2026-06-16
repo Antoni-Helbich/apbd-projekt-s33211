@@ -13,5 +13,15 @@ public class CompanyCustomerConfiguration : IEntityTypeConfiguration<CompanyCust
         builder.Property(c => c.CompanyName).IsRequired().HasMaxLength(100);
         builder.Property(c => c.KRS).IsRequired().HasMaxLength(10);
         builder.HasIndex(c => c.KRS).IsUnique();
+
+        builder.HasData(new CompanyCustomer
+        {
+            Id = 2,
+            Email = "contact@abccorp.pl",
+            Phone = "+48221234567",
+            Address = "ul. Marszałkowska 100, 00-100 Warszawa",
+            CompanyName = "ABC Corp Sp. z o.o.",
+            KRS = "0000123456"
+        });
     }
 }

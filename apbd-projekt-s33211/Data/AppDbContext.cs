@@ -11,6 +11,13 @@ public class AppDbContext : DbContext
     {}
 
     public DbSet<User> Users { get; set; }
+    public DbSet<Customer> Customers { get; set; }
+    public DbSet<IndividualCustomer> IndividualCustomers { get; set; }
+    public DbSet<CompanyCustomer> CompanyCustomers { get; set; }
+    public DbSet<Software> Softwares { get; set; }
+    public DbSet<Contract> Contracts { get; set; }
+    public DbSet<ContractPayment> ContractPayments { get; set; }
+    public DbSet<Discount> Discounts { get; set; }
     
     
 

@@ -10,7 +10,7 @@ public class Contract
     public DateTime PaymentEndDate { get; set; }
     public int SupportYears { get; set; }
     public decimal TotalPrice { get; set; }
-    public string Status { get; set; } = string.Empty;
+    public Enums.ContractStatus Status { get; set; } = Enums.ContractStatus.Pending;
     public decimal? MaxDiscountPercent { get; set; }
     public bool IsLoyaltyApplied { get; set; }
     public DateTime CreatedAt { get; set; }

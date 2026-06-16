@@ -8,7 +8,7 @@ using Microsoft.IdentityModel.Tokens;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddScoped<IDbService, DbService>();
+builder.Services.AddScoped<ICustomerService, CustomerService>();
 builder.Services.AddScoped<IUserService, UserService>();
 builder.Services.AddDbContext<AppDbContext>(options =>
 {
@@ -56,7 +56,7 @@ app.UseAuthorization();
 
 app.MapControllers();
 
-/*using (var scope = app.Services.CreateScope())
+using (var scope = app.Services.CreateScope())
 {
     var context = scope.ServiceProvider.GetRequiredService<AppDbContext>();
     context.Database.EnsureCreated();
@@ -67,16 +67,16 @@ app.MapControllers();
         {
             Username = "admin",
             PasswordHash = BCrypt.Net.BCrypt.HashPassword("Admin123!"),
-            Role = "Admin"
+            Role = Enums.UserRole.Admin
         });
         context.Users.Add(new User
         {
             Username = "user",
             PasswordHash = BCrypt.Net.BCrypt.HashPassword("User123!"),
-            Role = "User"
+            Role = Enums.UserRole.User
         });
         context.SaveChanges();
     }
-}*/
+}
 
 app.Run();
