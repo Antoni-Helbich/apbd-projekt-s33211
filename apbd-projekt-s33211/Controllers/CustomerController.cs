@@ -30,25 +30,25 @@ namespace apbd_projekt_s33211.Controllers
         [HttpPost]
         [Route("individual")]
         [Authorize]
-        public async Task<IActionResult> CreateIndividualCustomerAsync(IndividualCustomerPostDto individualDto)
+        public async Task<IActionResult> CreateIndividualCustomerAsync([FromBody] IndividualCustomerPostDto individualDto)
         {
-            int i = await _customerService.PostIndividualCustomerAsync(individualDto);
-            return Ok(i);
+            var res = await _customerService.PostIndividualCustomerAsync(individualDto);
+            return Ok(res);
         }
 
         [HttpPost]
         [Route("company")]
         [Authorize]
-        public async Task<IActionResult> CreateCompanyCustomerAsync(CompanyCustomerPostDto individualDto)
+        public async Task<IActionResult> CreateCompanyCustomerAsync([FromBody] CompanyCustomerPostDto individualDto)
         {
-            int i = await _customerService.PostCompanyCustomerAsync(individualDto);
-            return Ok(i);
+            var res = await _customerService.PostCompanyCustomerAsync(individualDto);
+            return Ok(res);
         }
 
         [HttpPut]
         [Route("individual/{id:int}")]
         [Authorize(Roles = "Admin")]
-        public async Task<IActionResult> UpdateIndividualCustomerAsync(IndividualCustomerPutDto individualDto, int id)
+        public async Task<IActionResult> UpdateIndividualCustomerAsync([FromBody] IndividualCustomerPutDto individualDto, int id)
         {
             try
             {
@@ -68,7 +68,7 @@ namespace apbd_projekt_s33211.Controllers
         [HttpPut]
         [Route("company/{id:int}")]
         [Authorize(Roles = "Admin")]
-        public async Task<IActionResult> UpdateCompanyCustomerAsync(CompanyCustomerPutDto companyDto, int id)
+        public async Task<IActionResult> UpdateCompanyCustomerAsync([FromBody] CompanyCustomerPutDto companyDto, int id)
         {
             try
             {

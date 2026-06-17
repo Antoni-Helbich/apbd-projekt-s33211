@@ -58,7 +58,7 @@ public class CustomerService : ICustomerService
         return res;
     }
 
-    public async Task<int> PostIndividualCustomerAsync(IndividualCustomerPostDto individual)
+    public async Task<IndividualCustomerGetDto> PostIndividualCustomerAsync(IndividualCustomerPostDto individual)
     {
         var individualCustomer = new IndividualCustomer
         {
@@ -74,10 +74,21 @@ public class CustomerService : ICustomerService
         _dbContext.IndividualCustomers.Add(individualCustomer);
         await _dbContext.SaveChangesAsync();
     
-        return individualCustomer.Id;
+        return new IndividualCustomerGetDto
+        {
+            Id = individualCustomer.Id,
+            Type = "Individual",
+            Email = individualCustomer.Email,
+            Phone = individualCustomer.Phone,
+            Address = individualCustomer.Address,
+            FirstName = individualCustomer.FirstName,
+            LastName = individualCustomer.LastName,
+            Pesel = individualCustomer.PESEL,
+            IsDeleted = individualCustomer.IsDeleted
+        };
     }
 
-    public async Task<int> PostCompanyCustomerAsync(CompanyCustomerPostDto company)
+    public async Task<CompanyCustomerGetDto> PostCompanyCustomerAsync(CompanyCustomerPostDto company)
     {
         var companyCustomer = new CompanyCustomer
         {
@@ -91,7 +102,16 @@ public class CustomerService : ICustomerService
         _dbContext.CompanyCustomers.Add(companyCustomer);
         await _dbContext.SaveChangesAsync();
     
-        return companyCustomer.Id;
+        return new CompanyCustomerGetDto
+        {
+            Id = companyCustomer.Id,
+            Type = "Company",
+            Email = companyCustomer.Email,
+            Phone = companyCustomer.Phone,
+            Address = companyCustomer.Address,
+            CompanyName = companyCustomer.CompanyName,
+            Krs = companyCustomer.KRS
+        };
     }
 
     public async Task PutIndividualCustomerAsync(IndividualCustomerPutDto individualDto, int id)
@@ -152,7 +172,9 @@ public class CustomerService : ICustomerService
         individual.FirstName = "Deleted";
         individual.LastName = "Deleted";
         individual.Address = "Deleted";
+        individual.PESEL = $"Deleted_{id}";
         await _dbContext.SaveChangesAsync();
     }
+    
     
 }

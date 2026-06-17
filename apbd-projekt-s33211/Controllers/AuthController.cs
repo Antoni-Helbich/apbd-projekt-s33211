@@ -5,6 +5,7 @@ using System.Text;
 using apbd_projekt_s33211.Entities;
 using Microsoft.AspNetCore.Mvc;
 using apbd_projekt_s33211.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.IdentityModel.Tokens;
 
 namespace apbd_projekt_s33211.Controllers
@@ -26,6 +27,7 @@ namespace apbd_projekt_s33211.Controllers
         public record TokensDto(string AccessToken, string RefreshToken);
 
         [HttpPost("login")]
+        [AllowAnonymous]
         public async Task<IActionResult> Login(LoginDto dto)
         {
             var user = await _users.AuthenticateAsync(dto.Username, dto.Password);

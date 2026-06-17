@@ -26,11 +26,15 @@ public class DiscountConfiguration : IEntityTypeConfiguration<Discount>
             new Discount
             {
                 Id = 1,
-                Name = "Black Friday Discount",
+                Name = "Black Friday - wszystkie produkty",
                 Percentage = 10.00m,
-                StartDate = new DateTime(2025, 1, 1),
-                EndDate = new DateTime(2025, 3, 3)
-            }
+                StartDate = new DateTime(2026, 1, 1),
+                EndDate = new DateTime(2026, 6, 30),
+                SoftwareId = null  
+            },
+            new Discount { Id = 2, Name = "Wiosenna Promocja", Percentage = 15m, StartDate = new DateTime(2026, 5, 1), EndDate = new DateTime(2026, 7, 30), SoftwareId = 3 },
+            new Discount { Id = 3, Name = "30%", Percentage = 30m, StartDate = new DateTime(2025, 11, 1), EndDate = new DateTime(2025, 11, 30), SoftwareId = 1 },
+            new Discount { Id = 4, Name = "Start z HR", Percentage = 10m, StartDate = new DateTime(2026, 6, 1), EndDate = new DateTime(2026, 8, 1), SoftwareId = 2 }
         );
     }
 }

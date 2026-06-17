@@ -25,7 +25,7 @@ public class SoftwareConfiguration : IEntityTypeConfiguration<Software>
         builder.Property(s => s.Category)
             .HasConversion<string>();
 
-        builder.Property(s => s.BasePricePerYear)
+        builder.Property(s => s.BasePrice)
             .IsRequired()
             .HasColumnType("decimal(18,2)");
 
@@ -42,7 +42,7 @@ public class SoftwareConfiguration : IEntityTypeConfiguration<Software>
                 Description = "Kompleksowy system zarządzania finansami",
                 CurrentVersion = "2.3.1",
                 Category = Enums.SoftwareCategory.Finance,
-                BasePricePerYear = 5000.00m
+                BasePrice = 5000.00m
             },
             new Software
             {
@@ -51,7 +51,16 @@ public class SoftwareConfiguration : IEntityTypeConfiguration<Software>
                 Description = "Platforma e-learningowa dla szkół i uczelni",
                 CurrentVersion = "4.0.0",
                 Category = Enums.SoftwareCategory.Education,
-                BasePricePerYear = 3500.00m
+                BasePrice = 3500.00m
+            },
+            new Software
+            { 
+                Id = 3,
+                Name = "Data Analytics Studio", 
+                Description = "Narzędzie BI do analizy danych.", 
+                CurrentVersion = "3.2.0", 
+                Category = Enums.SoftwareCategory.Other,
+                BasePrice = 12000m
             }
         );
     }

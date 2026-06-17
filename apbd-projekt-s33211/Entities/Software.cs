@@ -7,7 +7,7 @@ public class Software
     public string Description { get; set; } = string.Empty;
     public string CurrentVersion { get; set; }  = string.Empty;
     public Enums.SoftwareCategory Category { get; set; }
-    public decimal BasePricePerYear { get; set; }
+    public decimal BasePrice { get; set; }
 
     public ICollection<Contract> Contracts { get; set; } = new List<Contract>();
     public ICollection<Discount> Discounts { get; set; } = new List<Discount>();

@@ -46,21 +46,38 @@ public class ContractConfiguration : IEntityTypeConfiguration<Contract>
                    .OnDelete(DeleteBehavior.Restrict);
 
             builder.HasData(
-                new Contract
-                {
-                    Id = 1,
-                    CustomerId = 1,
-                    SoftwareId = 1,
-                    Version = "2.3.1",
-                    PaymentStartDate = new DateTime(2025, 1, 15),
-                    PaymentEndDate = new DateTime(2025, 2, 14),
-                    SupportYears = 2,
-                    TotalPrice = 5400.00m,
-                    Status = Enums.ContractStatus.Pending,
-                    MaxDiscountPercent = 10.00m,
-                    IsLoyaltyApplied = false,
-                    CreatedAt = new DateTime(2025, 1, 15, 10, 30, 0)
-                }
+                   new Contract
+                   {
+                          Id = 1,
+                          CustomerId = 2,
+                          SoftwareId = 1,
+                          Version = "2.1.4",
+                          PaymentStartDate = new DateTime(2026, 5, 10),
+                          PaymentEndDate = new DateTime(2026, 5, 25),
+                          SupportYears = 2,
+                          TotalPrice = 17000m,
+                          Status = Enums.ContractStatus.Payed,
+                          MaxDiscountPercent = 0,
+                          IsLoyaltyApplied = false,
+                          CreatedAt = new DateTime(2026, 5, 10),
+                          UpdatesAvailableUntil = new DateTime(2029, 5, 10)
+                   },
+                   new Contract
+                   {
+                          Id = 2,
+                          CustomerId = 1,
+                          SoftwareId = 2,
+                          Version = "1.0.5",
+                          PaymentStartDate = new DateTime(2026, 6, 15),
+                          PaymentEndDate = new DateTime(2026, 6, 29),
+                          SupportYears = 0,
+                          TotalPrice = 7200m,
+                          Status = Enums.ContractStatus.Pending,
+                          MaxDiscountPercent = 10,
+                          IsLoyaltyApplied = false,
+                          CreatedAt = new DateTime(2026, 6, 15),
+                          UpdatesAvailableUntil = new DateTime(2027, 6, 15)
+                   }
             );
         }
     }

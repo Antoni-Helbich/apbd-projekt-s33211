@@ -14,6 +14,7 @@ public class Contract
     public decimal? MaxDiscountPercent { get; set; }
     public bool IsLoyaltyApplied { get; set; }
     public DateTime CreatedAt { get; set; }
+    public DateTime UpdatesAvailableUntil { get; set; }
 
     public virtual Customer Customer { get; set; } = null!;
     public virtual Software Software { get; set; } = null!;

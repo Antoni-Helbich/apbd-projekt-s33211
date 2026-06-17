@@ -25,13 +25,13 @@ public class ContractPaymentConfiguration : IEntityTypeConfiguration<ContractPay
             .OnDelete(DeleteBehavior.Restrict);
         
         builder.HasData(
-            new ContractPayment
-            {
-                Id = 1,
-                ContractId = 1,
-                Amount = 5400.00m,
-                DatePaid = new DateTime(2025, 1, 20),
-                IsRefunded = false
+            new ContractPayment 
+            { 
+                Id = 1, 
+                ContractId = 1, 
+                Amount = 17000m, 
+                DatePaid = new DateTime(2026, 5, 20), 
+                IsRefunded = false 
             }
         );
     }

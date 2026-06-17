@@ -12,8 +12,8 @@ using apbd_projekt_s33211.Data;
 namespace apbd_projekt_s33211.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20260616083431_Initi")]
-    partial class Initi
+    [Migration("20260617110307_Init")]
+    partial class Init
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -64,6 +64,9 @@ namespace apbd_projekt_s33211.Migrations
                     b.Property<decimal>("TotalPrice")
                         .HasColumnType("decimal(18,2)");
 
+                    b.Property<DateTime>("UpdatesAvailableUntil")
+                        .HasColumnType("datetime2");
+
                     b.Property<string>("Version")
                         .IsRequired()
                         .HasMaxLength(20)
@@ -81,17 +84,34 @@ namespace apbd_projekt_s33211.Migrations
                         new
                         {
                             Id = 1,
-                            CreatedAt = new DateTime(2025, 1, 15, 10, 30, 0, 0, DateTimeKind.Unspecified),
+                            CreatedAt = new DateTime(2026, 5, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            CustomerId = 2,
+                            IsLoyaltyApplied = false,
+                            MaxDiscountPercent = 0m,
+                            PaymentEndDate = new DateTime(2026, 5, 25, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PaymentStartDate = new DateTime(2026, 5, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            SoftwareId = 1,
+                            Status = "Payed",
+                            SupportYears = 2,
+                            TotalPrice = 17000m,
+                            UpdatesAvailableUntil = new DateTime(2029, 5, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Version = "2.1.4"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            CreatedAt = new DateTime(2026, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             CustomerId = 1,
                             IsLoyaltyApplied = false,
-                            MaxDiscountPercent = 10.00m,
-                            PaymentEndDate = new DateTime(2025, 2, 14, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            PaymentStartDate = new DateTime(2025, 1, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            SoftwareId = 1,
+                            MaxDiscountPercent = 10m,
+                            PaymentEndDate = new DateTime(2026, 6, 29, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PaymentStartDate = new DateTime(2026, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            SoftwareId = 2,
                             Status = "Pending",
-                            SupportYears = 2,
-                            TotalPrice = 5400.00m,
-                            Version = "2.3.1"
+                            SupportYears = 0,
+                            TotalPrice = 7200m,
+                            UpdatesAvailableUntil = new DateTime(2027, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Version = "1.0.5"
                         });
                 });
 
@@ -125,9 +145,9 @@ namespace apbd_projekt_s33211.Migrations
                         new
                         {
                             Id = 1,
-                            Amount = 5400.00m,
+                            Amount = 17000m,
                             ContractId = 1,
-                            DatePaid = new DateTime(2025, 1, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            DatePaid = new DateTime(2026, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
                             IsRefunded = false
                         });
                 });
@@ -197,10 +217,37 @@ namespace apbd_projekt_s33211.Migrations
                         new
                         {
                             Id = 1,
-                            EndDate = new DateTime(2025, 3, 3, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            Name = "Black Friday Discount",
+                            EndDate = new DateTime(2026, 6, 30, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Name = "Black Friday - wszystkie produkty",
                             Percentage = 10.00m,
-                            StartDate = new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                            StartDate = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 2,
+                            EndDate = new DateTime(2026, 7, 30, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Name = "Wiosenna Promocja",
+                            Percentage = 15m,
+                            SoftwareId = 3,
+                            StartDate = new DateTime(2026, 5, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 3,
+                            EndDate = new DateTime(2025, 11, 30, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Name = "30%",
+                            Percentage = 30m,
+                            SoftwareId = 1,
+                            StartDate = new DateTime(2025, 11, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = 4,
+                            EndDate = new DateTime(2026, 8, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            Name = "Start z HR",
+                            Percentage = 10m,
+                            SoftwareId = 2,
+                            StartDate = new DateTime(2026, 6, 1, 0, 0, 0, 0, DateTimeKind.Unspecified)
                         });
                 });
 
@@ -212,7 +259,7 @@ namespace apbd_projekt_s33211.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<decimal>("BasePricePerYear")
+                    b.Property<decimal>("BasePrice")
                         .HasColumnType("decimal(18,2)");
 
                     b.Property<string>("Category")
@@ -242,7 +289,7 @@ namespace apbd_projekt_s33211.Migrations
                         new
                         {
                             Id = 1,
-                            BasePricePerYear = 5000.00m,
+                            BasePrice = 5000.00m,
                             Category = "Finance",
                             CurrentVersion = "2.3.1",
                             Description = "Kompleksowy system zarządzania finansami",
@@ -251,11 +298,20 @@ namespace apbd_projekt_s33211.Migrations
                         new
                         {
                             Id = 2,
-                            BasePricePerYear = 3500.00m,
+                            BasePrice = 3500.00m,
                             Category = "Education",
                             CurrentVersion = "4.0.0",
                             Description = "Platforma e-learningowa dla szkół i uczelni",
                             Name = "EduLearn"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            BasePrice = 12000m,
+                            Category = "Other",
+                            CurrentVersion = "3.2.0",
+                            Description = "Narzędzie BI do analizy danych.",
+                            Name = "Data Analytics Studio"
                         });
                 });
 

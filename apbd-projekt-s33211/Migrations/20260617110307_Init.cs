@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace apbd_projekt_s33211.Migrations
 {
     /// <inheritdoc />
-    public partial class Initi : Migration
+    public partial class Init : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -38,7 +38,7 @@ namespace apbd_projekt_s33211.Migrations
                     Description = table.Column<string>(type: "nvarchar(500)", maxLength: 500, nullable: false),
                     CurrentVersion = table.Column<string>(type: "nvarchar(20)", maxLength: 20, nullable: false),
                     Category = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    BasePricePerYear = table.Column<decimal>(type: "decimal(18,2)", nullable: false)
+                    BasePrice = table.Column<decimal>(type: "decimal(18,2)", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -118,7 +118,8 @@ namespace apbd_projekt_s33211.Migrations
                     Status = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     MaxDiscountPercent = table.Column<decimal>(type: "decimal(5,2)", nullable: true),
                     IsLoyaltyApplied = table.Column<bool>(type: "bit", nullable: false),
-                    CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false)
+                    CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    UpdatesAvailableUntil = table.Column<DateTime>(type: "datetime2", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -193,15 +194,16 @@ namespace apbd_projekt_s33211.Migrations
             migrationBuilder.InsertData(
                 table: "Discounts",
                 columns: new[] { "Id", "EndDate", "Name", "Percentage", "SoftwareId", "StartDate" },
-                values: new object[] { 1, new DateTime(2025, 3, 3, 0, 0, 0, 0, DateTimeKind.Unspecified), "Black Friday Discount", 10.00m, null, new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified) });
+                values: new object[] { 1, new DateTime(2026, 6, 30, 0, 0, 0, 0, DateTimeKind.Unspecified), "Black Friday - wszystkie produkty", 10.00m, null, new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified) });
 
             migrationBuilder.InsertData(
                 table: "Softwares",
-                columns: new[] { "Id", "BasePricePerYear", "Category", "CurrentVersion", "Description", "Name" },
+                columns: new[] { "Id", "BasePrice", "Category", "CurrentVersion", "Description", "Name" },
                 values: new object[,]
                 {
                     { 1, 5000.00m, "Finance", "2.3.1", "Kompleksowy system zarządzania finansami", "FinancePro" },
-                    { 2, 3500.00m, "Education", "4.0.0", "Platforma e-learningowa dla szkół i uczelni", "EduLearn" }
+                    { 2, 3500.00m, "Education", "4.0.0", "Platforma e-learningowa dla szkół i uczelni", "EduLearn" },
+                    { 3, 12000m, "Other", "3.2.0", "Narzędzie BI do analizy danych.", "Data Analytics Studio" }
                 });
 
             migrationBuilder.InsertData(
@@ -211,8 +213,22 @@ namespace apbd_projekt_s33211.Migrations
 
             migrationBuilder.InsertData(
                 table: "Contracts",
-                columns: new[] { "Id", "CreatedAt", "CustomerId", "IsLoyaltyApplied", "MaxDiscountPercent", "PaymentEndDate", "PaymentStartDate", "SoftwareId", "Status", "SupportYears", "TotalPrice", "Version" },
-                values: new object[] { 1, new DateTime(2025, 1, 15, 10, 30, 0, 0, DateTimeKind.Unspecified), 1, false, 10.00m, new DateTime(2025, 2, 14, 0, 0, 0, 0, DateTimeKind.Unspecified), new DateTime(2025, 1, 15, 0, 0, 0, 0, DateTimeKind.Unspecified), 1, "Pending", 2, 5400.00m, "2.3.1" });
+                columns: new[] { "Id", "CreatedAt", "CustomerId", "IsLoyaltyApplied", "MaxDiscountPercent", "PaymentEndDate", "PaymentStartDate", "SoftwareId", "Status", "SupportYears", "TotalPrice", "UpdatesAvailableUntil", "Version" },
+                values: new object[,]
+                {
+                    { 1, new DateTime(2026, 5, 10, 0, 0, 0, 0, DateTimeKind.Unspecified), 2, false, 0m, new DateTime(2026, 5, 25, 0, 0, 0, 0, DateTimeKind.Unspecified), new DateTime(2026, 5, 10, 0, 0, 0, 0, DateTimeKind.Unspecified), 1, "Payed", 2, 17000m, new DateTime(2029, 5, 10, 0, 0, 0, 0, DateTimeKind.Unspecified), "2.1.4" },
+                    { 2, new DateTime(2026, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified), 1, false, 10m, new DateTime(2026, 6, 29, 0, 0, 0, 0, DateTimeKind.Unspecified), new DateTime(2026, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified), 2, "Pending", 0, 7200m, new DateTime(2027, 6, 15, 0, 0, 0, 0, DateTimeKind.Unspecified), "1.0.5" }
+                });
+
+            migrationBuilder.InsertData(
+                table: "Discounts",
+                columns: new[] { "Id", "EndDate", "Name", "Percentage", "SoftwareId", "StartDate" },
+                values: new object[,]
+                {
+                    { 2, new DateTime(2026, 7, 30, 0, 0, 0, 0, DateTimeKind.Unspecified), "Wiosenna Promocja", 15m, 3, new DateTime(2026, 5, 1, 0, 0, 0, 0, DateTimeKind.Unspecified) },
+                    { 3, new DateTime(2025, 11, 30, 0, 0, 0, 0, DateTimeKind.Unspecified), "30%", 30m, 1, new DateTime(2025, 11, 1, 0, 0, 0, 0, DateTimeKind.Unspecified) },
+                    { 4, new DateTime(2026, 8, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "Start z HR", 10m, 2, new DateTime(2026, 6, 1, 0, 0, 0, 0, DateTimeKind.Unspecified) }
+                });
 
             migrationBuilder.InsertData(
                 table: "IndividualCustomers",
@@ -222,7 +238,7 @@ namespace apbd_projekt_s33211.Migrations
             migrationBuilder.InsertData(
                 table: "ContractPayments",
                 columns: new[] { "Id", "Amount", "ContractId", "DatePaid", "IsRefunded" },
-                values: new object[] { 1, 5400.00m, 1, new DateTime(2025, 1, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), false });
+                values: new object[] { 1, 17000m, 1, new DateTime(2026, 5, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), false });
 
             migrationBuilder.CreateIndex(
                 name: "IX_CompanyCustomers_KRS",
